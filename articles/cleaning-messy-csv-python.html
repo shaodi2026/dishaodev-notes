@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleaning Messy CSV Files with Python: My Exact Workflow</title>
+<meta name="description" content="A five-step Python workflow for messy CSV and Excel data: deduplication, validation flags, ISO dates, IQR outliers, and an auditable data-quality report.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Di Shao <span>Dev Notes</span></a>
+    <nav class="main">
+      <a href="../index.html">Articles</a>
+      <a href="../about.html">About</a>
+      <a href="../disclosure.html">Disclosure</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>Cleaning Messy CSV Files with Python: My Exact Workflow</h1>
+  <p class="meta">By Di Shao · December 8, 2026 · Based on my own toolkit work, December 2026</p>
+
+  <div class="disclosure-note"><strong>Ad / affiliate disclosure:</strong> This article describes a workflow I use in my own client work and a toolkit I sell (my own advertising, labeled below). It may later contain affiliate links (marked where they appear); if you buy through one, I may earn a commission at no extra cost to you. See the <a href="../disclosure.html">full disclosure</a>.</div>
+
+  <p class="lede">Almost every &ldquo;messy spreadsheet&rdquo; job I see has the same five problems: duplicate rows, invalid emails and phone numbers, five different date formats in one column, money stored as text, and a few wild outlier values. Here is the exact pipeline I run, in order, and why each step is designed the way it is.</p>
+
+  <h2>Step 0: Never edit the original</h2>
+  <p>The script reads the input file and writes three outputs: the cleaned CSV, a flagged-rows file, and a plain-text data-quality report. The original is never overwritten. This sounds obvious, but it is the single most important rule in data cleaning — the moment a client asks &ldquo;what did you change?&rdquo; you need the before-state intact.</p>
+
+  <h2>Step 1: Deduplicate — exactly, and count what you removed</h2>
+  <p>I deduplicate on the full row by default, and report how many rows were removed. In my toolkit&rsquo;s bundled sample, 10 rows became 9 after removing 1 exact duplicate — a small example, but the report always states the count so the client can sanity-check it against their own records. If a client defines a business key (say, order ID), dedupe runs on that key instead, and conflicting rows are flagged rather than silently dropped.</p>
+
+  <h2>Step 2: Validate with flags, not silent deletes</h2>
+  <p>Invalid emails and phone numbers are the classic trap: deleting those rows loses customers; keeping them poisons a mailing list. My approach is to <em>flag</em>, not delete. Each row gets validation columns (for example <code>email_valid</code>, <code>phone_valid</code>) and the report summarizes the counts — in the sample run: 1 bad email, 1 bad phone. The client then decides: fix, drop, or keep with a note. A <code>--keep-flags</code> option leaves the flag columns in the output for exactly that review.</p>
+
+  <h2>Step 3: Unify dates to ISO format</h2>
+  <p>Mixed date formats (<code>2026/12/7</code>, <code>07-12-2026</code>, <code>Dec 7 2026</code>) break sorting and joins. The pipeline parses each date with an explicit format list and rewrites it as ISO <code>YYYY-MM-DD</code>. Two rules keep this safe: ambiguous dates are never guessed silently — the format order is a parameter (<code>--date-format</code>) — and anything that fails to parse is flagged in the report instead of being coerced to a wrong date.</p>
+
+  <h2>Step 4: Convert money text to numbers, flag outliers with IQR</h2>
+  <p>Values like <code>$1,234.50</code> or <code>1.234,50</code> are text until proven otherwise. The pipeline strips currency symbols and thousand separators and converts to float, flagging anything it cannot parse. For numeric columns, outliers are detected with the interquartile range (IQR) method — values beyond 1.5×IQR from the quartiles get an outlier flag (1 in the sample run). IQR is a good default here because it makes no assumption that the data is normally distributed, and flagging beats deleting: a &ldquo;wild&rdquo; value is sometimes a real whale order.</p>
+
+  <h2>Step 5: Ship a data-quality report with the cleaned file</h2>
+  <p>The report is the deliverable clients actually trust. Mine states: rows in, rows out, duplicates removed, invalid emails/phones, unparseable dates, money-conversion failures, and outlier counts — each number reproducible by re-running the script. When I self-tested the packaged toolkit from a clean unzip in December 2026, the output matched the bundled sample byte-for-byte, which is the standard I hold the report to: same input, same output, every time.</p>
+
+  <h2>Encoding: the silent killer</h2>
+  <p>One practical note: files exported from Chinese-locale Excel often arrive in GBK encoding, and opening them as UTF-8 produces mojibake that corrupts names. The pipeline takes an <code>--encoding</code> parameter and the report records which encoding was used. If you clean data from multiple regions, make encoding an explicit choice, never a default you forgot about.</p>
+
+  <h2>What this workflow does not do</h2>
+  <ul>
+    <li>It does not &ldquo;fix&rdquo; ambiguous data by guessing — unparseable or conflicting values are flagged for a human decision.</li>
+    <li>It does not merge near-duplicates with fuzzy matching by default; that is a separate, client-approved step because false merges destroy data.</li>
+    <li>It does not enrich data from outside sources. Cleaning means making <em>your</em> data consistent, not adding third-party personal data to it.</li>
+  </ul>
+
+  <h2>The toolkit (my own product)</h2>
+  <p>I packaged this pipeline as the <strong>Messy CSV Cleaner Toolkit</strong> — a Python script with the options described above (<code>--report</code>, <code>--keep-flags</code>, <code>--date-format</code>, <code>--encoding</code>), a README, and sample input/output so you can verify behavior before trusting it with real data. It is my own product, sold on Contra (search for seller <strong>dishaodev</strong>), priced at $19 (Basic) / $39 (Pro) as of December 2026. If you would rather I run the cleaning for you, that is my Fiverr data-cleaning Gig — same workflow, done as a service.</p>
+
+  <div class="affiliate-slot"><strong>[AFFILIATE LINK: Contra]</strong> — placeholder. A marked link to the toolkit listing will go here. Contra&rsquo;s referral terms may also apply; any referral link will be labeled as such.</div>
+
+  <div class="affiliate-slot"><strong>[AFFILIATE LINK: Fiverr]</strong> — placeholder. A marked link to my Fiverr data-cleaning Gig will go here once Fiverr Affiliates approval is in place.</div>
+
+  <h2>Bottom line</h2>
+  <p>Good data cleaning is boring on purpose: preserve the original, dedupe with counts, flag instead of deleting, normalize formats explicitly, and report every change. If your pipeline does those five things, the output is something a client — or future you — can actually audit.</p>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 Di Shao. Workflow and sample results from my own toolkit testing, December 2026. <a href="../disclosure.html">Disclosure</a> · <a href="../index.html">All articles</a></p>
+  </div>
+</footer>
+</body>
+</html>

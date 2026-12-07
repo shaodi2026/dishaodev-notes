@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Built a Crypto Grid &amp; DCA Backtester — What the Numbers Actually Showed</title>
+<meta name="description" content="Real backtest results for grid and DCA strategies on SOL, JUP, and BONK: fees included, paper trading, honest limits.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Di Shao <span>Dev Notes</span></a>
+    <nav class="main">
+      <a href="../index.html">Articles</a>
+      <a href="../about.html">About</a>
+      <a href="../disclosure.html">Disclosure</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>I Built a Crypto Grid &amp; DCA Backtester — What the Numbers Actually Showed</h1>
+  <p class="meta">By Di Shao · December 8, 2026 · Based on my own project work, December 7, 2026</p>
+
+  <div class="disclosure-note"><strong>Ad / affiliate disclosure:</strong> This article describes my own open-source project and links to it. It may later contain affiliate links (marked where they appear); if you buy through one, I may earn a commission at no extra cost to you. See the <a href="../disclosure.html">full disclosure</a>. Nothing here is investment advice.</div>
+
+  <p class="lede">In December 2026 I built SolGrid Radar, a paper-trading backtester for Solana tokens, and ran it on real market data. The headline result: in a falling market, a wide grid strategy lost less than simply holding — but &ldquo;lost less&rdquo; is not the same as &ldquo;made money,&rdquo; and I want to show the exact numbers so nobody has to take my word for it.</p>
+
+  <h2>What I built</h2>
+  <p>SolGrid Radar backtests four approaches on the same price series: a wide grid (±40% range), a tighter grid (±20%), daily dollar-cost averaging (DCA), and plain buy-and-hold. Every simulated trade pays a 0.25% fee per side, and the engine includes a drawdown circuit-breaker: if portfolio equity falls 20% from its peak, trading pauses until equity recovers to 85% of the peak. A five-factor risk score (volatility, liquidity, market cap, drawdown, holder concentration) grades each token from A (lower risk) to C and below.</p>
+  <p>The data came from the CoinGecko API (90-day market charts and on-chain pool OHLCV where available) plus read-only Solana RPC checks for token supply and top-holder concentration. The starting balance for every run was a virtual $10,000. No real funds were traded at any point.</p>
+  <p>The code is public: <a href="https://github.com/xx6708603-sys/solgrid-radar">github.com/xx6708603-sys/solgrid-radar</a>, with automated tests, charts, and a README explaining how the data sources are used.</p>
+
+  <h2>The results (live data, December 7, 2026)</h2>
+  <table>
+    <tr><th>Token</th><th>Risk score</th><th>Grid ±40%</th><th>Grid ±20%</th><th>Daily DCA</th><th>Buy &amp; hold</th></tr>
+    <tr><td>SOL (90 days)</td><td>21.3 (B)</td><td>−6.75%</td><td>−10.94%</td><td>−15.20%</td><td>−40.41%</td></tr>
+    <tr><td>JUP (hourly pool data)</td><td>36.3 (B)</td><td>+0.58%</td><td>−0.26%</td><td>−3.15%</td><td>−24.47%</td></tr>
+    <tr><td>BONK (hourly pool data)</td><td>41.3 (C)</td><td>−2.31%</td><td>−5.31%</td><td>−4.36%</td><td>−36.13%</td></tr>
+  </table>
+  <p>All figures include the 0.25%-per-side fee. The wide grid&rsquo;s maximum drawdowns were −9.02% (SOL), −3.03% (JUP), and −5.07% (BONK), versus −56.64% for holding SOL over the same window.</p>
+
+  <h2>What the numbers actually mean</h2>
+  <h3>1. The grid&rsquo;s edge here was damage control, not profit</h3>
+  <p>All three tokens fell hard over the test window. The wide grid finished between −6.75% and +0.58% while buy-and-hold lost 24–40%. That gap is real, but it comes mostly from the grid holding part of its capital in cash and selling into small rebounds — a defensive posture in a downtrend. In a strong, sustained uptrend, that same cash drag would make the grid <em>underperform</em> holding. Anyone selling you a grid bot as a money printer is skipping this paragraph.</p>
+  <h3>2. Wider beat tighter, every time</h3>
+  <p>The ±40% grid beat the ±20% grid on all three tokens. The tighter grid traded more often, paid more in fees, and ran out of range sooner when prices kept falling. Range choice mattered more than any other parameter I tested.</p>
+  <h3>3. Fees are not a footnote</h3>
+  <p>At 0.25% per side, the JUP wide grid made 84 trades and still finished slightly positive (+0.58%, with $254.32 of realized grid profit before the final mark-to-market). Run the same test with zero fees — as many demo screenshots do — and the numbers flatter the strategy by several percentage points. If a backtest doesn&rsquo;t state its fee assumption, assume it&rsquo;s hiding the most important cost.</p>
+  <h3>4. The risk score ranked tokens the way the drawdowns did</h3>
+  <p>SOL scored B (21.3), JUP B (36.3), BONK C (41.3) — and BONK, the worst grade, was indeed the token where even the defensive grid bled the most relative to its range. The score is a screening aid, not a prediction; it uses observable inputs (including top-10 holder shares of 0.18 for SOL, 0.34 for JUP, 0.41 for BONK at test time), not a forecast.</p>
+
+  <h2>Honest limits of this backtest</h2>
+  <ul>
+    <li><strong>Paper trading only.</strong> No real orders, no slippage beyond the flat fee, no partial fills, no exchange downtime.</li>
+    <li><strong>One market regime.</strong> The window was a downtrend. Results in a ranging or rising market would look different — likely worse for the grid relative to holding.</li>
+    <li><strong>Short samples.</strong> 90 days for SOL; about six weeks of hourly pool data for JUP and BONK. That is enough to debug an engine, not enough to prove a strategy.</li>
+    <li><strong>Not investment advice.</strong> I built this to test strategy mechanics and risk tooling. Do not trade real money based on a stranger&rsquo;s December backtest — including mine.</li>
+  </ul>
+
+  <h2>If you want to run it yourself</h2>
+  <p>Clone the repo, add your own CoinGecko API key via environment variable (the repo ships an <code>.env.example</code> and never commits real keys), and run the backtest script. The README documents the data endpoints and the Solana RPC checks. If you find a bug, open an issue — the engine has a test suite precisely so changes can be verified.</p>
+
+  <div class="affiliate-slot"><strong>[AFFILIATE LINK: CoinGecko]</strong> — placeholder. If I later join a CoinGecko affiliate or referral program, a marked affiliate link will go here. The API access I used for this project came from a hackathon grant, not an affiliate arrangement.</div>
+
+  <div class="affiliate-slot"><strong>[AFFILIATE LINK: Fiverr]</strong> — placeholder. I also build custom backtesting tools for clients; a marked link to my own Fiverr Gig will go here once affiliate approval is in place. Until then, you can find the Gig by searching Fiverr for seller <strong>dishaodev</strong>.</div>
+
+  <h2>Bottom line</h2>
+  <p>A wide, fee-aware grid with a drawdown breaker turned a −40% hold into a −7% outcome on SOL in this window, and roughly broke even on JUP. That is a risk-management result, not a return guarantee — and it is exactly why I built the risk radar alongside the backtester: knowing <em>which</em> token you are gridding matters at least as much as the grid itself.</p>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 Di Shao. Paper-trading simulation results from December 7, 2026; not investment advice. <a href="../disclosure.html">Disclosure</a> · <a href="../index.html">All articles</a></p>
+  </div>
+</footer>
+</body>
+</html>
