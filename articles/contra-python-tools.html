@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Small Python Tools I Sell (and What They Don&rsquo;t Do)</title>
+<meta name="description" content="My two Contra digital products — a CSV cleaner toolkit and a crypto backtest starter kit — with honest limits, real prices, and no sales hype.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Di Shao <span>Dev Notes</span></a>
+    <nav class="main">
+      <a href="../index.html">Articles</a>
+      <a href="../about.html">About</a>
+      <a href="../disclosure.html">Disclosure</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>Two Small Python Tools I Sell (and What They Don&rsquo;t Do)</h1>
+  <p class="meta">By Di Shao · December 8, 2026 · About my own Contra products</p>
+
+  <div class="disclosure-note"><strong>Self-promotion disclosure:</strong> This article promotes digital products and services I sell myself on Contra. The link below goes to my own Contra page, and if you buy, I am the person who gets paid. I have no sales figures or reviews to wave at you — these listings are new — so judge the tools by what is actually in the box. See the <a href="../disclosure.html">full disclosure</a>.</div>
+
+  <p class="lede">I sell two small, single-purpose Python tools. Neither is a platform, neither phones home, and neither will make you rich. One cleans ugly CSV files; the other lets you paper-test grid and DCA strategies before risking real money. Here is exactly what each contains, what the tiers cost, and where each one stops being useful.</p>
+
+  <h2>Tool 1: Messy CSV Cleaner Toolkit</h2>
+  <p>Spreadsheet exports arrive broken in predictable ways: duplicate rows, amounts like &ldquo;$1,250.50&rdquo; stored as text that will not sum, five date formats in one column, emails in ALL CAPS, and one &ldquo;$9,999,999&rdquo; typo hiding in otherwise sane data. Cleaning that by hand takes an hour and is easy to get wrong. This toolkit does it in one command, offline, on your own machine.</p>
+  <p>Concretely, it removes duplicate rows and reports how many; validates emails and phone numbers and flags the bad ones instead of deleting them; unifies mixed date formats to ISO <code>YYYY-MM-DD</code> (with a flag for day-first files); converts money text to real numbers; marks numeric outliers with an IQR check — flagged, never deleted; normalizes column names and missing values such as <code>NULL</code> and <code>N/A</code>; and prints a data-quality report for every run so you can verify the result before trusting it. The box contains one readable Python file, a README with install and usage, a messy sample input with its cleaned output and report, and a requirements file (pandas only). It needs Python 3.9+ and runs on Mac, Windows, and Linux.</p>
+  <p>Pricing: <strong>$19 Standard</strong> for the toolkit as-is, or <strong>$39 Pro</strong>, which adds email support for adapting the script to your column layout plus two custom tweaks. What it does not do: it never uploads your data anywhere, never overwrites your original file, and it will not guess your business rules — if &ldquo;clean&rdquo; means something specific in your workflow, the Pro tier exists so we can encode that together.</p>
+
+  <h2>Tool 2: Crypto Grid &amp; DCA Backtest Starter Kit</h2>
+  <p>Grid bots and DCA plans look great in marketing screenshots because the screenshots are chosen after the fact. This kit lets you check the numbers yourself: it runs a wide grid (±40%), a tighter grid (±20%), daily DCA, and buy-and-hold over the same price history, with per-side fees, realized grid profit, trade counts, equity curves, and a drawdown circuit breaker that pauses buying when capital falls below 80% and resumes at 85%, so a falling knife cannot quietly drain the account. A 0–100 risk score with five explainable factors — volatility, liquidity, market cap, drawdown, holder concentration — comes with plain-English risk notes.</p>
+  <p>The included demo uses synthetic prices, labeled as such: in that crash scenario buy-and-hold lost −85.8% while the ±40% grid finished at −7.7%, with maximum drawdown cut from −86% to −11%. Treat that as a demonstration of method, not evidence about any real asset — for real-market numbers from my own testing, see <a href="crypto-grid-dca-backtester.html">my SolGrid backtest article</a>, where the same engine style on live December 2026 data mostly proved that grids lose less in downtrends rather than earn. You can also feed the kit your own OHLCV CSV from any exchange export. It needs Python 3.9+ and zero packages to install.</p>
+  <p>Pricing: <strong>$29 Starter</strong> for the kit, or <strong>$59 Pro</strong>, which adds email support for loading your exchange&rsquo;s CSV format and tuning grid parameters. What it does not do is the important part: it never trades, never connects to an exchange, never asks for API keys, and its demo prices are not real. Backtested results are hypothetical, fills assume the candle range touched the level, and no slippage is modeled — the README spells out these limits, because a starter kit that hides its assumptions teaches the wrong lesson.</p>
+
+  <h2>Services, if you would rather I build it</h2>
+  <p>Alongside the products, my Contra page lists two services: a Python automation script service (API and web data collection, scheduled jobs) starting at <strong>$40</strong>, and a crypto grid &amp; DCA backtest tool with risk dashboard starting at <strong>$50</strong>. Every service delivery includes a runnable demo, tests, and a short README so you can rerun the work without me. I use AI tools to draft and test code faster; everything is reviewed and self-tested by me before delivery, and I will disclose exactly how AI was used on your project if you ask.</p>
+
+  <h2>Where to find them</h2>
+  <p>Both products and both services live on my Contra page: <a href="https://contra.com/dishaodev/work">contra.com/dishaodev/work</a>. If you only need one messy file cleaned once, honestly, the $19 toolkit is probably more than you need — a careful hour in your spreadsheet app may do. If the same ugly export lands on your desk every week, that is when a one-command cleaner earns its keep.</p>
+
+  <h2>Bottom line</h2>
+  <p>Two small tools, priced like small tools, with their limits printed on the label. That is the whole pitch.</p>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 Di Shao. This article promotes my own Contra products; the backtest kit is an educational paper-trading tool, not investment advice. <a href="../disclosure.html">Disclosure</a> · <a href="../index.html">All articles</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a $50 Crypto Backtest Gig Actually Includes</title>
+<meta name="description" content="A plain breakdown of my own Fiverr backtesting Gig: what each tier delivers, the real numbers behind it, and what it will never promise you.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Di Shao <span>Dev Notes</span></a>
+    <nav class="main">
+      <a href="../index.html">Articles</a>
+      <a href="../about.html">About</a>
+      <a href="../disclosure.html">Disclosure</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>What a $50 Crypto Backtest Gig Actually Includes</h1>
+  <p class="meta">By Di Shao · December 8, 2026 · About my own Fiverr services</p>
+
+  <div class="disclosure-note"><strong>Self-promotion disclosure:</strong> This article promotes services I sell myself on Fiverr. The links below go to my own Gig pages, and if you order, I am the person who gets paid. That is exactly why I am spelling out what is included — and what is not — before you spend anything. See the <a href="../disclosure.html">full disclosure</a>.</div>
+
+  <p class="lede">Most grid-bot marketing shows you one winning screenshot. My backtesting Gig exists to show the opposite: fees, drawdowns, unsold inventory, and the market regimes where the strategy simply loses. Here is what the $50 tier buys, what the higher tiers add, and the real test numbers the tooling is built on.</p>
+
+  <h2>The tool behind the Gig</h2>
+  <p>The Gig is built around SolGrid Radar, a paper-trading backtester I wrote in December 2026. It runs four approaches on the same price history — a wide grid (±40%), a tighter grid (±20%), daily dollar-cost averaging, and plain buy-and-hold — with a 0.25% fee charged on every simulated trade, a drawdown circuit-breaker that pauses buying after a 20% equity drop, and a five-factor risk score covering volatility, liquidity, market cap, drawdown, and holder concentration. I published the full build log and results table in <a href="crypto-grid-dca-backtester.html">my earlier article</a>; the code is public on GitHub.</p>
+  <p>The headline numbers from that December 7, 2026 run, on a virtual $10,000 with fees included: on SOL the wide grid finished at −6.75% while buy-and-hold lost −40.41%; on JUP the grid made +0.58% against −24.47% for holding; on BONK it was −2.31% against −36.13%. Read those carefully — the grid&rsquo;s achievement was losing less in a falling market, not printing money. In a sustained uptrend the same cash drag would make it underperform holding, and any honest backtest report should show you that side too.</p>
+
+  <h2>What each tier includes</h2>
+  <table>
+    <tr><th>Tier</th><th>Price</th><th>What you get</th></tr>
+    <tr><td>Basic</td><td>$50</td><td>One strategy backtest report (grid or DCA) on your CSV or public price history, with equity curve and drawdown figures</td></tr>
+    <tr><td>Standard</td><td>$120</td><td>Grid + DCA + buy-and-hold compared side by side, CoinGecko or exchange API data, and an interactive web dashboard</td></tr>
+    <tr><td>Premium</td><td>$250</td><td>Your custom strategy rules plus the risk module (liquidity and holder-concentration factors), dashboard, README, and a walkthrough document</td></tr>
+  </table>
+  <p>Every tier includes the Python source code, honest metrics — total return, maximum drawdown, realized versus unrealized profit and loss, fees paid, trade count — and self-tests that prove the engine behaves the way the report claims. Delivery timing and revision counts are listed on the Gig page itself; check them there before ordering, since I would rather you see the current terms than trust a blog post.</p>
+  <p>What I need from you is small: the token or pair, the time window, the strategy rules you want tested, and your fee assumption. If your exchange exports a CSV, that works. If you would rather I pull public data, that works too.</p>
+
+  <h2>What it will never do</h2>
+  <ul>
+    <li><strong>It does not trade.</strong> Paper trading only: no orders are placed, no wallet is connected, and I will never ask for your API keys. Live trading is a separate, safety-first conversation, not an upsell hidden in this Gig.</li>
+    <li><strong>It does not predict.</strong> A backtest describes one historical window under stated assumptions. Fills assume the candle range touched the grid level; slippage beyond the flat fee is not modeled, so results on illiquid tokens run optimistic. The report says this in writing.</li>
+    <li><strong>It does not promise profit.</strong> Nobody can promise a strategy will be profitable. What I promise is transparent math: failure cases shown, not hidden.</li>
+  </ul>
+  <p>One more disclosure, because it matters: I use AI tools to accelerate drafting and testing code, and every deliverable is reviewed and self-tested by me before delivery. The Gig description and FAQ state this openly, and I am happy to explain exactly which parts AI touched on your order.</p>
+
+  <h2>The other Gig worth knowing about</h2>
+  <p>If your problem is not strategy testing but the spreadsheet feeding it, my data-cleaning Gig covers that side: duplicates removed, mixed date formats unified, money text like &ldquo;$1,250.50&rdquo; converted to real numbers, invalid entries flagged rather than silently deleted, and a short quality report with every order so you can audit what changed. Tiers run $30 (one file up to 5,000 rows), $70 (up to five files merged), and $150 (a reusable cleaning script for recurring files). The workflow behind it is the same one I documented in <a href="cleaning-messy-csv-python.html">my CSV cleaning article</a>.</p>
+
+  <h2>Where to find them</h2>
+  <p>Backtest Gig: <a href="https://www.fiverr.com/dishaodev/build-a-crypto-grid-and-dca-backtest-tool-with-a-risk-dashboard">Build a crypto grid and DCA backtest tool with a risk dashboard</a>. Data-cleaning Gig: <a href="https://www.fiverr.com/dishaodev/clean-your-messy-excel-or-csv-data-and-automate-the-boring-parts">Clean your messy Excel or CSV data and automate the boring parts</a>. Both are under my seller name, <strong>dishaodev</strong>. If you are not sure which tier fits, message me on Fiverr with your token, window, and rules first — I would rather talk you down to the $50 tier than sell you a dashboard you do not need.</p>
+
+  <h2>Bottom line</h2>
+  <p>For $50 you get a fee-aware, drawdown-honest answer to &ldquo;would this grid or DCA plan have survived that crash?&rdquo; — with the code and tests to rerun it yourself. That is a research tool, not a return guarantee, and it is priced like one.</p>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 Di Shao. This article promotes my own Fiverr services; paper-trading results from December 7, 2026 are not investment advice. <a href="../disclosure.html">Disclosure</a> · <a href="../index.html">All articles</a></p>
+  </div>
+</footer>
+</body>
+</html>
