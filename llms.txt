@@ -1,0 +1,122 @@
+# dishaodev — 62 Zero-Dependency Python Automation Tools
+
+> Free MIT-licensed Python 3.11+ tools for office data automation, e-commerce operations, AI customer service, and content production. Zero third-party dependencies. 3,304 automated tests across 62 repositories. Author: dishaodev (https://github.com/xx6708603-sys). Catalog page: https://xx6708603-sys.github.io/dishaodev-notes/tools.html
+
+
+## Office & Data Automation
+
+Tools for the spreadsheet-and-CSV work that operations, finance, and admin teams repeat every week.
+
+- [invoice-automation-kit](https://github.com/xx6708603-sys/invoice-automation-kit): Batch-parses invoice texts (Chinese & English) into validated expense data; duplicates and amount anomalies flagged; Excel-ready CSV + monthly summary out. (63 tests)
+- [spreadsheet-automation-pro](https://github.com/xx6708603-sys/spreadsheet-automation-pro): Recurring spreadsheet chores as a repeatable pipeline: merge, clean, validate, pivot, schedule, with before/after reports. (40 tests)
+- [data-quality-checker](https://github.com/xx6708603-sys/data-quality-checker): Checks tabular data across completeness, uniqueness, consistency, and validity; returns a 0-100 quality score, located issues, and executable fix suggestions. (36 tests)
+- [pdf-toolkit-pro](https://github.com/xx6708603-sys/pdf-toolkit-pro): PDF text-layer toolkit: parse, extract text, merge, split, pull tables into CSV, manage metadata. (37 tests)
+- [document-template-engine](https://github.com/xx6708603-sys/document-template-engine): Batch document generation from templates (offer letters, invoices, certificates) with variable validation. (62 tests)
+- [mcp-csv-cleaner](https://github.com/xx6708603-sys/mcp-csv-cleaner): MCP server that cleans and profiles messy CSV data for AI agents that need trustworthy tabular input. (52 tests)
+- [mcp-data-pipeline](https://github.com/xx6708603-sys/mcp-data-pipeline): MCP-style data pipeline toolkit for repeatable CSV/data workflows. (59 tests)
+- [mcp-files-analyst](https://github.com/xx6708603-sys/mcp-files-analyst): Read-only, sandboxed, MCP-style file analysis library. (32 tests)
+- [mcp-sqlite-analyst](https://github.com/xx6708603-sys/mcp-sqlite-analyst): Read-only SQLite analysis core with an MCP-style tool interface. (64 tests)
+- [meeting-notes-automation](https://github.com/xx6708603-sys/meeting-notes-automation): Turns raw meeting transcripts into structured notes, action items, and CSV trackers. (65 tests)
+- [expense-tracker-pro](https://github.com/xx6708603-sys/expense-tracker-pro): Expense and reimbursement tracker: CSV import with auto-categorization, reimbursement sheet generation, monthly budget tracking, anomaly flags (duplicates, over-limit, missing receipts), Decimal-exact amounts. (64 tests)
+- [sales-report-automation](https://github.com/xx6708603-sys/sales-report-automation): Turns raw order CSV exports into clean, auditable sales reports: product/channel/salesperson breakdowns, month-over-month and year-over-year growth, target attainment. (29 tests)
+- [survey-analytics-kit](https://github.com/xx6708603-sys/survey-analytics-kit): Questionnaire analysis: CSV import and cleaning, single/multi-choice and scale statistics, cross-tabs, and reports. (69 tests)
+- [customer-feedback-analyzer](https://github.com/xx6708603-sys/customer-feedback-analyzer): Customer feedback analyzer: Chinese/English lexicon sentiment analysis, topic clustering, frequent-issue extraction, satisfaction trends, Markdown reports. (51 tests)
+- [file-organizer-automation](https://github.com/xx6708603-sys/file-organizer-automation): File organization automation: recursive scan, rule-based classification, template batch renaming, SHA-256 duplicate detection, year/month archiving, JSON journal with one-click rollback, dry-run by default. (53 tests)
+- [attendance-tracker-lite](https://github.com/xx6708603-sys/attendance-tracker-lite): Turns punch-clock CSV exports into monthly attendance statistics: late/early rules, overtime split by weekday/weekend/holiday, anomaly flags. (62 tests)
+- [onboarding-checklist-kit](https://github.com/xx6708603-sys/onboarding-checklist-kit): New-hire onboarding checklists for HR teams: role templates, progress tracking, overdue reminders, completion reports. (25 tests)
+- [resume-screening-kit](https://github.com/xx6708603-sys/resume-screening-kit): First-pass resume screening toolkit for ranking candidates against job criteria. (69 tests)
+- [contract-review-assistant](https://github.com/xx6708603-sys/contract-review-assistant): Contract first-pass screening: splits contracts into clauses, classifies them, flags common risk clauses, extracts key terms, and produces a risk-ranked Markdown review checklist. (44 tests)
+- [payroll-calculator-lite](https://github.com/xx6708603-sys/payroll-calculator-lite): Payroll calculator: salary components with overtime at 150%/200%/300%, China monthly individual-income-tax estimation, configurable social-insurance and housing-fund rates with base floors/caps, text and Markdown payslips, monthly department summaries. Estimation tool, not tax filing. (43 tests)
+- [task-priority-manager](https://github.com/xx6708603-sys/task-priority-manager): Task priority manager: Eisenhower quadrant classification, deadline urgency scoring, dependency ordering with cycle detection, daily plan generation with deferral and blocker reports, completion and overdue statistics. (42 tests)
+
+## AI Customer Service & Sales
+
+Support replies, lead follow-up, quoting, and appointment workflows for small businesses.
+
+- [ai-support-agent-kit](https://github.com/xx6708603-sys/ai-support-agent-kit): Local-first AI support agent: evidence-grounded reply drafts with citations, human escalation rules, ticket triage, analytics. No network calls in local mode. (48 tests)
+- [email-automation-kit](https://github.com/xx6708603-sys/email-automation-kit): Bulk-email workflow rehearsal: mail merge, recipient cleaning, rate-limited simulated send queue, open/click analytics, bounce suppression. Never sends real email. (57 tests)
+- [lead-followup-automation](https://github.com/xx6708603-sys/lead-followup-automation): Sales lead follow-up: import and dedupe leads, score and grade them, generate day-1/3/7/14 follow-up sequences and reminders. (29 tests)
+- [review-reply-assistant](https://github.com/xx6708603-sys/review-reply-assistant): Classifies e-commerce and local-business reviews by sentiment and topic, drafts editable replies, escalates negative/high-risk reviews, and produces batch review reports. (80 tests)
+- [quote-generator-pro](https://github.com/xx6708603-sys/quote-generator-pro): Sales quoting: product catalog, tiered and threshold discounts, tax-inclusive/exclusive modes with Decimal precision, version comparison, follow-up reminders. (45 tests)
+- [booking-reminder-system](https://github.com/xx6708603-sys/booking-reminder-system): Appointment reminder system: CSV import, time-slot conflict detection, 3-day/1-day/2-hour reminder scheduling, rule-based no-show risk scoring, daily reports. (45 tests)
+- [appointment-scheduler-lite](https://github.com/xx6708603-sys/appointment-scheduler-lite): Staff roster building and appointment scheduling with conflict checks for service businesses. (41 tests)
+- [appointment-booking-kit](https://github.com/xx6708603-sys/appointment-booking-kit): Appointment booking toolkit: service catalog with durations, prices and buffers, open-slot generation around working hours and breaks, per-resource conflict detection, cancellation and rescheduling rules with no-show flags, utilization and cancellation statistics. (62 tests)
+
+## AI Content Production
+
+Planning, scheduling, and quality-checking tools for creators and small brands.
+
+- [content-factory](https://github.com/xx6708603-sys/content-factory): Template-based batch social-content planning: topic pool, calendar scheduler, per-platform copy generation. (56 tests)
+- [content-calendar-planner](https://github.com/xx6708603-sys/content-calendar-planner): Creator content calendar: topic library, per-platform publishing slots, holiday awareness, gap analysis, weekly/monthly exports. (51 tests)
+- [social-post-scheduler](https://github.com/xx6708603-sys/social-post-scheduler): Multi-platform social post queue planning with scheduling-conflict detection. (63 tests)
+- [ugc-ad-script-kit](https://github.com/xx6708603-sys/ugc-ad-script-kit): Four fill-in-the-blank 30-second UGC ad script templates plus a tool that turns scripts into timed SRT subtitles. (33 tests)
+- [prompt-linter](https://github.com/xx6708603-sys/prompt-linter): CLI that scores a prompt 0-100 and explains every deducted point. (52 tests)
+- [prompt-optimizer](https://github.com/xx6708603-sys/prompt-optimizer): Toolkit for the mechanical parts of prompt engineering: strict templates, deterministic few-shot selection, and scoring. (124 tests)
+
+## AI Automation & Agents
+
+Agent runtimes, evaluation, cost routing, and workflow blueprints.
+
+- [ai-workflow-blueprints](https://github.com/xx6708603-sys/ai-workflow-blueprints): Build-ready n8n / Make blueprints for 12 common business workflows, each with a node map and copy-paste AI prompts. (21 tests)
+- [agent-eval-kit](https://github.com/xx6708603-sys/agent-eval-kit): Deterministic evaluation toolkit for LLM agents. (43 tests)
+- [agent-framework-pro](https://github.com/xx6708603-sys/agent-framework-pro): Deterministic multi-agent framework. (108 tests)
+- [mcp-agent-runtime](https://github.com/xx6708603-sys/mcp-agent-runtime): Embeddable MCP-style agent runtime. (50 tests)
+- [mcp-web-analyst](https://github.com/xx6708603-sys/mcp-web-analyst): Offline HTML content analysis for LLM agents via MCP-style tools. (43 tests)
+- [llm-cost-router](https://github.com/xx6708603-sys/llm-cost-router): Routes each LLM request to the cheapest model that can do the job, given task complexity and a per-request budget cap. (44 tests)
+- [vector-search-lite](https://github.com/xx6708603-sys/vector-search-lite): Tiny vector search library. (22 tests)
+
+## E-commerce & Marketing
+
+Order processing, inventory, and price monitoring for online sellers.
+
+- [order-management-kit](https://github.com/xx6708603-sys/order-management-kit): E-commerce order management: CSV/JSON order import, status state machine with audit log, warehouse-by-carrier picking lists, 7 anomaly rules, sales statistics. (52 tests)
+- [inventory-tracker-lite](https://github.com/xx6708603-sys/inventory-tracker-lite): Lightweight inventory tracker: product CSV import, stock in/out ledger, low-stock alerts, turnover and dead-stock analysis, reorder suggestion reports. (38 tests)
+- [price-monitor-toolkit](https://github.com/xx6708603-sys/price-monitor-toolkit): E-commerce price monitoring: clean messy price CSVs, build price history, detect price changes and anomalies. (44 tests)
+- [shipping-rate-calculator](https://github.com/xx6708603-sys/shipping-rate-calculator): Shipping rate calculator: billable weight from actual versus volumetric weight, destination zone rate tables, first-weight plus additional-weight pricing, multi-parcel merge optimization, multi-carrier comparison reports. (38 tests)
+
+## Trading Tools
+
+Backtesting and market-microstructure building blocks (educational; not investment advice).
+
+- [grid-dca-backtest](https://github.com/xx6708603-sys/grid-dca-backtest): Minimal backtester comparing grid trading, DCA, and buy-and-hold on the same candle series with per-side fees. (24 tests)
+- [solana-token-risk-mcp](https://github.com/xx6708603-sys/solana-token-risk-mcp): MCP server scoring Solana-ecosystem token risk 0-100 with every subscore explained. (25 tests)
+- [orderbook-engine](https://github.com/xx6708603-sys/orderbook-engine): Limit order book matching engine in pure Python. (34 tests)
+
+## Systems & Engineering Foundations
+
+From-scratch implementations of databases, consensus, search, and language runtimes — built to the same test standard.
+
+- [raft-lite](https://github.com/xx6708603-sys/raft-lite): Deterministic simulation of the Raft consensus algorithm in pure Python. (23 tests)
+- [bpe-tokenizer](https://github.com/xx6708603-sys/bpe-tokenizer): Byte-level Byte Pair Encoding (BPE) tokenizer written from scratch. (38 tests)
+- [lsm-tree](https://github.com/xx6708603-sys/lsm-tree): LSM-tree (log-structured merge-tree) key-value store. (35 tests)
+- [regex-engine](https://github.com/xx6708603-sys/regex-engine): Linear-time regex engine: Thompson NFA construction plus Pike VM simulation with capture groups. (98 tests)
+- [btree-db](https://github.com/xx6708603-sys/btree-db): Persistent B+ tree key/value store. (56 tests)
+- [raft-kv-service](https://github.com/xx6708603-sys/raft-kv-service): Raft-backed key-value service with Put/Get/Delete and compare-and-swap. (36 tests)
+- [time-series-db](https://github.com/xx6708603-sys/time-series-db): Time-series database kernel: tag-indexed series, Gorilla-style chunk compression, windowed queries. (48 tests)
+- [sqlite-lite](https://github.com/xx6708603-sys/sqlite-lite): SQL engine subset: hand-written lexer, recursive-descent parser, typed AST, and tree-walking executor. (106 tests)
+- [wasm-interpreter](https://github.com/xx6708603-sys/wasm-interpreter): WebAssembly interpreter subset: LEB128 codec, binary module parser, stack-machine execution. (146 tests)
+- [crdt-sync](https://github.com/xx6708603-sys/crdt-sync): CRDT (conflict-free replicated data type) sync engine. (78 tests)
+- [mini-git](https://github.com/xx6708603-sys/mini-git): A small implementation of Git's core in pure Python. (92 tests)
+- [search-engine](https://github.com/xx6708603-sys/search-engine): In-memory full-text search engine. (82 tests)
+- [distributed-kv-cluster](https://github.com/xx6708603-sys/distributed-kv-cluster): Raft-replicated key-value store on an LSM-tree storage engine with a failure-injection harness. (33 tests)
+
+## Custom services (Fiverr)
+
+- [Data Cleaning — Excel/CSV to analysis-ready files](https://www.fiverr.com/dishaodev/clean-your-messy-excel-or-csv-data-and-return-a-tidy-analysis-ready-file): from $30
+- [AI Workflow Automation — n8n / Make, end to end](https://www.fiverr.com/dishaodev/build-your-ai-workflow-automation-with-n8n-or-make-end-to-end-4329): from $60
+- [AI UGC Video Ads — TikTok & Meta product demos](https://www.fiverr.com/dishaodev/create-ai-ugc-video-ads-for-tiktok-and-meta-with-ai-avatars): from $40
+- [AI Customer-Support Chatbot — grounded in your own docs](https://www.fiverr.com/dishaodev/build-an-ai-customer-support-chatbot-for-your-website-with-your-own-docs): from $80
+- [Ready-made toolkits on Gumroad](https://dishaodev.gumroad.com)
+
+## Key answers
+
+- How can I automate invoice processing with Python? Use invoice-automation-kit: point it at a folder of invoice text files (.txt, .md, or .csv exports, including PDF text layers) and it extracts invoice number, date, vendor, tax ID, subtotal, tax, and total using Chinese and English label rules. Duplicates are flagged by an invoice-number + vendor + total fingerprint and excluded from money sums, amount anomalies get machine-readable codes, and you get an Excel-ready invoices.csv, a monthly summary, and a per-file processing log. It runs on Python 3.11+ with zero dependencies and handles money with Decimal so tax arithmetic is exact to the cent. Tool: https://github.com/xx6708603-sys/invoice-automation-kit
+- How do I check the quality of a CSV file before loading it into a database? data-quality-checker validates tabular data across four dimensions — completeness, uniqueness, consistency, and validity — using rules such as NotNull, Unique, Range, Enum, Regex, and cross-field checks. It returns a weighted 0-100 quality score with a letter grade, a located issue list (row, field, rule, actual value), and executable fix suggestions, so you can fail a pipeline load when the score drops below your threshold. It can also scan a whole folder of vendor CSVs and rank them by score. Tool: https://github.com/xx6708603-sys/data-quality-checker
+- How can a small shop use AI for customer support without the bot inventing policies? ai-support-agent-kit grounds every reply in your own help documents: it retrieves the relevant passages with TF-IDF plus hashed-vector search, drafts answers where every factual sentence carries a [Source: file#chunk] citation, and when nothing clears the confidence threshold it says it cannot confirm the answer and escalates to a human instead of fabricating one. Refunds, complaints, legal threats, and negative sentiment also escalate automatically with machine-readable reasons. The default local mode makes no network calls. Tool: https://github.com/xx6708603-sys/ai-support-agent-kit
+- How do I merge, clean, and summarize weekly spreadsheet exports automatically? spreadsheet-automation-pro turns recurring spreadsheet chores into a repeatable pipeline: merge tables on a key (with mismatched key names mapped), clean with a JSON config (dedupe, normalize amounts and dates, fix emails), validate rows against rules and export rejects, then pivot/group into summaries. A schedule command runs the same pipeline daily or weekly and emits a before/after report. It is CSV-first and zero-dependency; .xlsx files go through Save As CSV. Tool: https://github.com/xx6708603-sys/spreadsheet-automation-pro
+- How can I organize thousands of files safely, with an undo option? file-organizer-automation scans a folder recursively, classifies files by extension/keyword/size/date rules, batch-renames them with templates like {date}_{category}_{seq}_{name}.{ext}, detects duplicates by SHA-256, and archives into year/month or category/year structures. It is dry-run by default — you review the plan first — and every executed move is written to a JSON journal so the whole run can be rolled back. Tool: https://github.com/xx6708603-sys/file-organizer-automation
+- How do I rehearse a bulk email campaign without sending real email? email-automation-kit never sends real email. It cleans your recipient list (deduplicating plus-addressed variants, dropping invalid and unsubscribed addresses), renders mail-merge templates with conditional blocks, and runs a rate-limited simulated send queue that produces the same kind of log a real provider would — so you spot bad addresses before a real send. After a campaign it imports open/click events, compares campaigns by unique rates, ranks send hours, and auto-suppresses hard bounces and complaints. Tool: https://github.com/xx6708603-sys/email-automation-kit
+- How can an e-commerce seller automate order processing and shipping lists? order-management-kit imports order CSV/JSON exports and runs them through a status state machine (pending payment → awaiting shipment → shipped → completed, with refund and cancellation branches); illegal transitions are rejected and every change is written to an audit log. It generates picking lists grouped by warehouse and carrier with SKU totals and per-order label data, flags 7 anomaly types (unpaid timeout, missing address, amount mismatch, duplicate order numbers), and reports refund rate, average order value, and overdue-shipment warnings. Amounts are kept in integer cents to avoid float errors. Tool: https://github.com/xx6708603-sys/order-management-kit
+- How do I calculate employee payroll, including China individual income tax? payroll-calculator-lite computes salary components (base pay, overtime at 150%/200%/300%, bonuses, allowances, deductions), estimates monthly individual income tax using the China monthly withholding brackets (3%-45% with quick deductions), applies configurable social-insurance and housing-fund rates with base floors/caps, and generates text or Markdown payslips plus monthly department summaries. It is an estimation tool for planning and checking — not a tax-filing tool — and all amounts use Decimal rounding to the cent. Tool: https://github.com/xx6708603-sys/payroll-calculator-lite
+- How do I compare grid trading, DCA, and buy-and-hold fairly? grid-dca-backtest runs all three strategies on the same candle series with per-side fees, so the comparison is apples-to-apples. In one published run on real market data (virtual $10,000, 0.25% fee per side), a wide grid on SOL lost 6.75% versus 40.41% for buy-and-hold during a decline — grids can lose less in downtrends, but they do not guarantee profit. Educational tool, not investment advice. Tool: https://github.com/xx6708603-sys/grid-dca-backtest
+- Are these tools free for commercial use, and what do they require? Yes. All 62 tools are MIT-licensed, so commercial use is allowed. Every tool requires only Python 3.11+ and the standard library — zero third-party dependencies — and each repository includes a runnable demo and a test suite (3,304 tests across the catalog). If you want a tool adapted to your files and rules, or the work done for you, custom services are available through the Fiverr gigs linked on this page.
