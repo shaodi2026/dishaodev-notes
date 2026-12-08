@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid vs DCA vs Buy &amp; Hold: 90 Days of Real Solana Data</title>
+<meta name="description" content="Backtest results for SOL, JUP and BONK with real fees: the wide grid lost far less than buy-and-hold, but finished positive only once. Full numbers, method, and open code.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Di Shao <span>Dev Notes</span></a>
+    <nav class="main">
+      <a href="../index.html">Articles</a>
+      <a href="../about.html">About</a>
+      <a href="../disclosure.html">Disclosure</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>Grid vs DCA vs Buy &amp; Hold: 90 Days of Real Solana Data</h1>
+  <p class="meta">By Di Shao · December 8, 2026 · Backtest results, open code</p>
+
+  <div class="disclosure-note"><strong>Disclosure:</strong> The backtester used here is my own open-source project, and I also sell backtesting as a service on Fiverr (linked at the end). The numbers below come from a paper-trading simulation — no real orders were placed, and nothing here is investment advice. See the <a href="../disclosure.html">full disclosure</a>.</div>
+
+  <p class="lede">Grid bots are usually sold with one green screenshot. I ran the boring version instead: 90 days of hourly prices, a 0.25% fee on every simulated trade, $10,000 of paper capital, and four strategies on identical data. The wide grid lost far less than buy-and-hold on every token — and still finished positive only once. "Lost less" is not "made money," and the table below shows exactly where the difference comes from.</p>
+
+  <h2>The setup</h2>
+  <p>Three Solana tokens — SOL, JUP, and BONK — using hourly price history from the CoinGecko API. Four strategies start from the same $10,000 in cash: a wide grid spanning ±40% around the start price (20 levels), an active grid at ±20%, daily dollar-cost averaging, and plain buy-and-hold. The grids buy one lot when price crosses down through a level and sell it one level up. A circuit breaker pauses new buys if total equity falls below 80% of starting capital, resuming at 85% so the line cannot toggle on and off. Fees are 0.25% per side, a typical DEX swap fee, charged on every fill.</p>
+
+  <h2>The results</h2>
+  <p>Wide grid (±40%): SOL −6.75%, JUP +0.58%, BONK −2.31%. Buy-and-hold on the same windows: SOL −40.41%, JUP −24.47%, BONK −36.13%. The active ±20% grid and daily DCA landed in between on all three tokens. Max drawdown tells the same story: on SOL, buy-and-hold drew down −56.64% while the wide grid's worst peak-to-trough was −9.02%.</p>
+  <p>Two details matter more than the headline numbers. First, the wide band beat the active band on every token while trading less — on SOL, 38 trades and $14.42 in fees versus 90 trades and $33.97. Slower capital deployment is a feature in a falling market, not a bug. Second, completed grid round-trips realize small profits even in crashes; what decides the final number is the unsold inventory you are still holding at the end. A grid is "buy in steps, sell in steps." It is not a machine that profits from falling prices, and any tool that shows you grid profit without showing inventory value is hiding the second half of the trade.</p>
+
+  <h2>What I take from this</h2>
+  <p>In a downtrend, a wide grid behaves like drawdown insurance you pay for with capped upside and steady fees. In a range, it harvests the oscillation. In a strong uptrend, it underperforms holding because it keeps selling into strength and sits on cash. None of that is visible from a single equity screenshot — you need the drawdown, the fee total, the trade count, and the ending inventory side by side. That is why the dashboard shows all four, plus a five-factor risk score (volatility, liquidity, market cap, window drawdown, holder concentration) for the token itself: a beautiful grid on an illiquid token is still a bad idea.</p>
+
+  <h2>Run it yourself</h2>
+  <p>The code is public: <a href="https://github.com/xx6708603-sys/solgrid-radar">github.com/xx6708603-sys/solgrid-radar</a>, with a <a href="https://xx6708603-sys.github.io/solgrid-radar/">static online dashboard</a> of these results. Without an API key it runs on clearly labeled synthetic fixtures so the full pipeline works offline; with a CoinGecko key it pulls live data. The fill model is simple — touching a level fills the lot, no slippage or partial fills — so live DEX results would be worse, especially in thin pools.</p>
+  <p>If you would rather have your own pair tested than run code, I offer that as a service: <a href="https://www.fiverr.com/dishaodev/build-a-crypto-grid-and-dca-backtest-tool-with-a-risk-dashboard">crypto grid &amp; DCA backtest with risk dashboard on Fiverr</a> ($50/$120/$250). Paper trading only, and I will show you the losing regimes too.</p>
+</main>
+<footer class="site">
+  <div class="wrap">© 2026 Di Shao · <a href="../disclosure.html">Disclosure</a></div>
+</footer>
+</body>
+</html>
