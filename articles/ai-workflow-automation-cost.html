@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What an AI Workflow Automation Actually Costs in 2026 (n8n vs Make)</title>
+<meta name="description" content="Real cost breakdown for AI workflow automation: platform tiers, AI step costs, build pricing, and the failure handling most quotes forget. Based on current marketplace rates.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Di Shao <span>Dev Notes</span></a>
+    <nav class="main">
+      <a href="../index.html">Articles</a>
+      <a href="../about.html">About</a>
+      <a href="../disclosure.html">Disclosure</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>What an AI Workflow Automation Actually Costs in 2026 (n8n vs Make)</h1>
+  <p class="meta">By Di Shao · December 8, 2026 · Automation, real numbers</p>
+
+  <div class="disclosure-note"><strong>Disclosure:</strong> I build AI workflow automations as a service on Fiverr (linked at the end). The market rates below are from public 2026 marketplace data, not my own pricing page. See the <a href="../disclosure.html">full disclosure</a>.</div>
+
+  <p class="lede">Searches for n8n AI automation rose 125% on Fiverr this year, and "AI automation" was Upwork's most-searched AI term through the summer. Demand is not the question anymore. The question every small business actually asks is simpler: what will this cost me, all-in? Here is the honest breakdown — build cost, running cost, and the part most quotes leave out.</p>
+
+  <h2>The build: what freelancers charge</h2>
+  <p>Marketplace data for 2026 puts a single AI workflow build at roughly $100–500 on Fiverr and $300–1,000 per workflow in broader freelance guides, with AI agent configuration at $150–600 per project. The spread is not arbitrary. A five-step flow (form → validate → AI classify → CRM → Slack alert) sits at the low end. Branching logic, multiple AI steps, human-review queues, and error recovery push toward the top. If a quote does not mention failure handling, it is pricing the happy path only — and the happy path is the cheap part.</p>
+
+  <h2>n8n vs Make: the running cost</h2>
+  <p>Make is hosted and priced per operation; small volumes are cheap, and you never maintain a server. n8n can be self-hosted, which makes marginal runs nearly free but puts uptime on you; its cloud plans price by workflow executions. For a business running a few hundred automations a month, either platform's entry tier is typically enough — the platform bill is rarely the deciding factor. The AI step usually costs more than the platform: a classification or summarization call runs fractions of a cent to a few cents depending on model size, so a workflow doing 1,000 AI calls a month might spend $5–30 on model usage. Anyone quoting you a build without estimating the AI step's monthly cost is guessing with your money.</p>
+
+  <h2>The part quotes forget: failures</h2>
+  <p>Automations fail in boring ways: a form field arrives empty, an API times out, the same event fires twice. A production workflow needs three things a demo does not: retries with backoff, a dead-letter destination where failed items land visibly instead of vanishing, and a human-review branch for cases the AI is unsure about. It also needs structured AI output — a JSON schema the next step can parse — because free-text answers break downstream systems silently. When comparing quotes, ask one question: "Show me what happens when this fails." The answer separates a build from a toy.</p>
+
+  <h2>A realistic first project</h2>
+  <p>The highest-return first automation for most small businesses is lead handling: website form → validation → AI scoring (hot/warm/cold with a reason) → CRM entry → instant Slack alert for hot leads. It replaces the most expensive delay in sales — the hours between a lead arriving and a human noticing — and it is small enough to test properly: duplicate submissions, missing emails, and scoring edge cases all fit in a five-case test checklist. Budget-wise, that scope is a mid-tier build, and the running cost is dominated by how many leads you get, which is the right problem to have.</p>
+
+  <h2>Bottom line</h2>
+  <p>Expect $100–500 to build one solid workflow, single-digit to low-double-digit dollars a month to run it at small-business volume, and insist on failure handling and a test checklist in the delivery. The automation that saves you money is not the one with the most steps — it is the one still running correctly in month six.</p>
+
+  <p>I build these workflows end-to-end (n8n and Make, with AI steps, retries, and test checklists included): <a href="https://www.fiverr.com/dishaodev">my Fiverr profile</a>. If you would rather design your own first, my blueprint pack turns a one-sentence process description into a build-ready node map.</p>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>Di Shao Dev Notes — practical notes on Python automation, data tools, and crypto backtesting. <a href="../disclosure.html">Disclosure</a></p>
+  </div>
+</footer>
+</body>
+</html>
