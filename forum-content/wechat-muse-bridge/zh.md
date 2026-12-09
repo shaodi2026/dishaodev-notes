@@ -1,8 +1,8 @@
-# 在微信里指挥 AI 助理：75,547 条/秒长轮询、372 个测试全过的零依赖 Python 桥接
+# 在微信里指挥 AI 助理：169,543 条/秒长轮询、413 个测试全过的零依赖 Python 桥接
 
 助理装在电脑上，人在路上。想让它清一份 CSV、查个账、定个提醒，还得切回电脑开终端——微信明明就在手边，却指挥不动它。问题不在助理够不够聪明，在于它够不着你每天打开几十次的那个入口。
 
-wechat-muse-bridge 把 Muse 个人助理接入微信：走腾讯官方 ClawBot / iLink Bot 协议，扫码授权后，在微信里发消息就能指挥助理干活——收发消息、主动推送、办公自动化、创作生成、日常助手，全在一个零依赖的纯 Python 工具里。核心桥接 MIT 免费永久可用，Pro 功能免费试用 60 天。372 个测试全过（含随机对照测试）。下面所有数字都是本机对仓库自带 mock 服务器实跑的结果，标注为 mock 的地方不代表真实微信网关延迟。
+wechat-muse-bridge 把 Muse 个人助理接入微信：走腾讯官方 ClawBot / iLink Bot 协议，扫码授权后，在微信里发消息就能指挥助理干活——收发消息、主动推送、办公自动化、创作生成、日常助手，全在一个零依赖的纯 Python 工具里。核心桥接 MIT 免费永久可用，Pro 功能免费试用 60 天。413 个测试全过（含随机对照测试）。下面所有数字都是本机对仓库自带 mock 服务器实跑的结果，标注为 mock 的地方不代表真实微信网关延迟。
 
 ## 3 步快速开始
 
@@ -75,16 +75,17 @@ CSV/Excel 清洗去重、发票对账（中英混排、重复票标记）、会�
 
 ```text
 wechat-muse-bridge benchmarks (local mock measurements / 本地 mock 实测)
-- mock long-poll throughput: 75,547 msg/s
-- burst merge 1000 msgs: 1.7 ms
-- queue crash recovery (5000 msgs): 45.4 ms
-- AES-128-ECB encrypt throughput: 128 KiB/s
-- text GIF encode: 15.2 ms (2669 bytes)
-- CSV clean throughput: 310,381 rows/s (dupes removed: 5000)
+- mock long-poll throughput: 169,543 msg/s
+- burst merge 1000 msgs: 1.5 ms
+- queue crash recovery (5000 msgs): 40.0 ms
+- AES-128-ECB encrypt throughput: 162 KiB/s
+- text GIF encode: 12.4 ms (2669 bytes)
+- CSV clean throughput: 507,440 rows/s (dupes removed: 5000)
 - router dispatch latency: 0.02 ms/msg
+- watermark inpaint 320x240 (70x32 region): 83.7 ms
 ```
 
-逐项看：长轮询吞吐 75,547 条/秒是 mock 服务器的上限型数字，真实网关的节奏由服务端长轮询 hold 决定（最长约 35 秒），所以这项看的是本地处理不拖后腿。连发合并 1000 条只要 1.7ms；队列里积压 5000 条时崩溃恢复 45.4ms——进程被杀掉重启，消息不丢也不重复处理。AES 加密 128 KiB/s 是纯 Python 实现的真实速度，媒体上传走这条链路，大文件会慢，这是零依赖的代价，写在明处。文字 GIF 编码 15.2ms 出 2669 字节；CSV 清洗 310,381 行/秒（该批去重 5000 行）；命令路由分发 0.02ms/条，等于没有可感知的路由开销。零依赖的另一面是 AES、GIF 编码、PNG 解码、RSA 验签全是自研实现，372 个测试（含随机对照）就是为这件事兜底的。
+逐项看：长轮询吞吐 169,543 条/秒是 mock 服务器的上限型数字，真实网关的节奏由服务端长轮询 hold 决定（最长约 35 秒），所以这项看的是本地处理不拖后腿。连发合并 1000 条只要 1.5ms；队列里积压 5000 条时崩溃恢复 40.0ms——进程被杀掉重启，消息不丢也不重复处理。AES 加密 162 KiB/s 是纯 Python 实现的真实速度，媒体上传走这条链路，大文件会慢，这是零依赖的代价，写在明处。文字 GIF 编码 12.4ms 出 2669 字节；CSV 清洗 507,440 行/秒（该批去重 5000 行）；命令路由分发 0.02ms/条，等于没有可感知的路由开销。零依赖的另一面是 AES、GIF 编码、PNG 解码、RSA 验签全是自研实现，413 个测试（含随机对照）就是为这件事兜底的。
 
 ## 免费与 Pro：三档定价
 
@@ -108,6 +109,6 @@ wechat-muse-bridge benchmarks (local mock measurements / 本地 mock 实测)
 
 ## 仓库与后续
 
-代码在 GitHub：https://github.com/xx6708603-sys/wechat-muse-bridge ，核心 MIT，Python 3.11+ 零依赖（纯标准库）。测试复跑：`PYTHONPATH=src python3 -m unittest discover -s tests`（372 个）。想在微信里给自己的助理接一条办公自动化流水线、或把桥接改成自己的命令集，可以看看我的 Fiverr 主页 dishaodev。
+代码在 GitHub：https://github.com/xx6708603-sys/wechat-muse-bridge ，核心 MIT，Python 3.11+ 零依赖（纯标准库）。测试复跑：`PYTHONPATH=src python3 -m unittest discover -s tests`（413 个）。想在微信里给自己的助理接一条办公自动化流水线、或把桥接改成自己的命令集，可以看看我的 Fiverr 主页 dishaodev。
 
 本文由 AI 辅助创作，代码与输出均经本机实跑验证（真实微信网关联调点已在文中标明）。

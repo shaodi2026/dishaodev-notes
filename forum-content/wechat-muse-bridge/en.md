@@ -1,8 +1,8 @@
-# Command your AI assistant from WeChat: 75,547 msg/s long-polling and 372 passing tests in a zero-dependency Python bridge
+# Command your AI assistant from WeChat: 169,543 msg/s long-polling and 413 passing tests in a zero-dependency Python bridge
 
 Your assistant lives on your desktop. You are on a train. You want it to clean a CSV, check a balance, set a reminder — and the only way in is to sit down at a terminal. WeChat is already in your hand, opened dozens of times a day, but your assistant cannot hear you there. The gap is not intelligence. It is reach.
 
-wechat-muse-bridge puts your Muse personal assistant inside WeChat. It speaks Tencent's official ClawBot / iLink Bot protocol: scan a QR code to authorize, then message the bot in WeChat and it works — sending and receiving messages, proactive pushes, office automation, content generation, everyday helper tasks, all in one zero-dependency pure-Python tool. The core bridge is MIT-licensed and free forever; Pro features come with a 60-day free trial. All 372 tests pass, including randomized differential tests. Every number below was measured on my machine against the mock server bundled in the repo; anything marked mock does not reflect real WeChat gateway latency.
+wechat-muse-bridge puts your Muse personal assistant inside WeChat. It speaks Tencent's official ClawBot / iLink Bot protocol: scan a QR code to authorize, then message the bot in WeChat and it works — sending and receiving messages, proactive pushes, office automation, content generation, everyday helper tasks, all in one zero-dependency pure-Python tool. The core bridge is MIT-licensed and free forever; Pro features come with a 60-day free trial. All 413 tests pass, including randomized differential tests. Every number below was measured on my machine against the mock server bundled in the repo; anything marked mock does not reflect real WeChat gateway latency.
 
 ## 3 steps to your first run
 
@@ -75,16 +75,17 @@ Measured on my machine against the bundled mock iLink server; these numbers do n
 
 ```text
 wechat-muse-bridge benchmarks (local mock measurements / 本地 mock 实测)
-- mock long-poll throughput: 75,547 msg/s
-- burst merge 1000 msgs: 1.7 ms
-- queue crash recovery (5000 msgs): 45.4 ms
-- AES-128-ECB encrypt throughput: 128 KiB/s
-- text GIF encode: 15.2 ms (2669 bytes)
-- CSV clean throughput: 310,381 rows/s (dupes removed: 5000)
+- mock long-poll throughput: 169,543 msg/s
+- burst merge 1000 msgs: 1.5 ms
+- queue crash recovery (5000 msgs): 40.0 ms
+- AES-128-ECB encrypt throughput: 162 KiB/s
+- text GIF encode: 12.4 ms (2669 bytes)
+- CSV clean throughput: 507,440 rows/s (dupes removed: 5000)
 - router dispatch latency: 0.02 ms/msg
+- watermark inpaint 320x240 (70x32 region): 83.7 ms
 ```
 
-How to read these: 75,547 msg/s is a ceiling-style figure against the mock — on the real gateway, pacing is set by the server's long-poll hold (up to about 35 seconds), so what this number proves is that local processing is never the bottleneck. Merging a 1,000-message burst takes 1.7 ms. Recovering a queue with 5,000 pending messages after a crash takes 45.4 ms. AES at 128 KiB/s is the honest speed of a pure-Python implementation, and media uploads ride that path, so large files will be slow — that is the stated price of zero dependencies. A text GIF encodes in 15.2 ms (2,669 bytes). CSV cleaning runs at 310,381 rows/s (5,000 duplicates removed in that batch). Router dispatch is 0.02 ms per message, effectively free. The flip side of zero dependencies is that AES, GIF encoding, PNG decoding, and RSA verification are all hand-written here — which is exactly what the 372 tests, randomized differential tests included, are for.
+How to read these: 169,543 msg/s is a ceiling-style figure against the mock — on the real gateway, pacing is set by the server's long-poll hold (up to about 35 seconds), so what this number proves is that local processing is never the bottleneck. Merging a 1,000-message burst takes 1.5 ms. Recovering a queue with 5,000 pending messages after a crash takes 40.0 ms. AES at 162 KiB/s is the honest speed of a pure-Python implementation, and media uploads ride that path, so large files will be slow — that is the stated price of zero dependencies. A text GIF encodes in 12.4 ms (2,669 bytes). CSV cleaning runs at 507,440 rows/s (5,000 duplicates removed in that batch). Router dispatch is 0.02 ms per message, effectively free. The flip side of zero dependencies is that AES, GIF encoding, PNG decoding, and RSA verification are all hand-written here — which is exactly what the 413 tests, randomized differential tests included, are for.
 
 ## Free vs Pro: three tiers
 
@@ -108,6 +109,6 @@ The logic of the split: the personal core stays free, and the business and enter
 
 ## Get it
 
-Source: https://github.com/xx6708603-sys/wechat-muse-bridge — core under MIT, Python 3.11+, zero dependencies (standard library only). Run the tests with `PYTHONPATH=src python3 -m unittest discover -s tests` (372 tests). If you want an office-automation pipeline reachable from WeChat, or this bridge adapted to your own command set, my Fiverr profile is dishaodev.
+Source: https://github.com/xx6708603-sys/wechat-muse-bridge — core under MIT, Python 3.11+, zero dependencies (standard library only). Run the tests with `PYTHONPATH=src python3 -m unittest discover -s tests` (413 tests). If you want an office-automation pipeline reachable from WeChat, or this bridge adapted to your own command set, my Fiverr profile is dishaodev.
 
 This article was written with AI assistance; the code and outputs were verified by running them locally (real WeChat gateway verification points are marked in the text).

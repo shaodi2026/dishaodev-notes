@@ -1,8 +1,8 @@
-# WeChat에서 AI 비서를 부리기: 초당 75,547건 롱폴링, 테스트 372개 전부 통과한 의존성 제로 Python 브리지
+# WeChat에서 AI 비서를 부리기: 초당 169,543건 롱폴링, 테스트 413개 전부 통과한 의존성 제로 Python 브리지
 
 비서는 집 컴퓨터 안에 있고, 나는 이동 중이에요. CSV를 정리해 달라고, 잔액을 확인해 달라고, 리마인더를 넣어 달라고 하고 싶어도 결국 터미널 앞에 앉아야 지시가 나가요. 하루에 수십 번 여는 WeChat이 손에 있는데 비서에게는 목소리가 닿지 않죠. 부족한 건 똑똑함이 아니라 닿을 길이에요.
 
-wechat-muse-bridge는 Muse 개인 비서를 WeChat에 연결하는 도구예요. 텐센트 공식 ClawBot / iLink Bot 프로토콜을 써서 QR 코드로 승인하면, WeChat에서 메시지를 보내는 것만으로 비서에게 일을 시킬 수 있어요. 메시지 송수신, 능동 푸시, 오피스 자동화, 콘텐츠 생성, 일상 도우미까지 의존성 제로인 순수 Python 도구 하나로 돼요. 핵심 브리지는 MIT 라이선스로 영구 무료이고, Pro 기능은 60일 무료 체험이 있어요. 테스트는 무작위 대조 테스트를 포함해 372개 전부 통과했어요. 아래 숫자는 모두 저장소에 포함된 mock 서버를 대상으로 제 환경에서 실측한 것이고, mock이라고 표시한 부분은 실제 WeChat 게이트웨이 지연을 뜻하지 않아요.
+wechat-muse-bridge는 Muse 개인 비서를 WeChat에 연결하는 도구예요. 텐센트 공식 ClawBot / iLink Bot 프로토콜을 써서 QR 코드로 승인하면, WeChat에서 메시지를 보내는 것만으로 비서에게 일을 시킬 수 있어요. 메시지 송수신, 능동 푸시, 오피스 자동화, 콘텐츠 생성, 일상 도우미까지 의존성 제로인 순수 Python 도구 하나로 돼요. 핵심 브리지는 MIT 라이선스로 영구 무료이고, Pro 기능은 60일 무료 체험이 있어요. 테스트는 무작위 대조 테스트를 포함해 413개 전부 통과했어요. 아래 숫자는 모두 저장소에 포함된 mock 서버를 대상으로 제 환경에서 실측한 것이고, mock이라고 표시한 부분은 실제 WeChat 게이트웨이 지연을 뜻하지 않아요.
 
 ## 3단계로 시작하기
 
@@ -75,16 +75,17 @@ CSV/Excel 정리와 중복 제거, 송장 대사(중국어·영어 혼합, 중�
 
 ```text
 wechat-muse-bridge benchmarks (local mock measurements / 本地 mock 实测)
-- mock long-poll throughput: 75,547 msg/s
-- burst merge 1000 msgs: 1.7 ms
-- queue crash recovery (5000 msgs): 45.4 ms
-- AES-128-ECB encrypt throughput: 128 KiB/s
-- text GIF encode: 15.2 ms (2669 bytes)
-- CSV clean throughput: 310,381 rows/s (dupes removed: 5000)
+- mock long-poll throughput: 169,543 msg/s
+- burst merge 1000 msgs: 1.5 ms
+- queue crash recovery (5000 msgs): 40.0 ms
+- AES-128-ECB encrypt throughput: 162 KiB/s
+- text GIF encode: 12.4 ms (2669 bytes)
+- CSV clean throughput: 507,440 rows/s (dupes removed: 5000)
 - router dispatch latency: 0.02 ms/msg
+- watermark inpaint 320x240 (70x32 region): 83.7 ms
 ```
 
-읽는 법은 이래요. 초당 75,547건은 mock 기준 상한 성격의 수치이고, 실제 게이트웨이에서는 서버 쪽 롱폴링 유지(최대 약 35초)가 속도를 정해요. 즉 이 숫자가 보여 주는 건 로컬 처리가 병목이 되지 않는다는 거예요. 1,000건 연발 병합은 1.7ms예요. 5,000건 쌓인 큐의 충돌 복구는 45.4ms예요. AES 초당 128 KiB는 순수 Python 구현의 솔직한 속도이고 미디어 업로드가 이 길을 타니 큰 파일은 느려요. 의존성 제로의 대가라고 분명히 적어 뒀어요. 텍스트 GIF 인코딩은 15.2ms(2,669바이트)예요. CSV 정리는 초당 310,381행(이 배치에서 중복 5,000행 제거)이에요. 라우터 분배는 건당 0.02ms로 사실상 공짜예요. 의존성 제로의 뒷면은 AES, GIF 인코딩, PNG 디코딩, RSA 검증이 전부 직접 만든 구현이라는 점이에요. 무작위 대조 테스트를 포함한 테스트 372개가 그 담보예요.
+읽는 법은 이래요. 초당 169,543건은 mock 기준 상한 성격의 수치이고, 실제 게이트웨이에서는 서버 쪽 롱폴링 유지(최대 약 35초)가 속도를 정해요. 즉 이 숫자가 보여 주는 건 로컬 처리가 병목이 되지 않는다는 거예요. 1,000건 연발 병합은 1.5ms예요. 5,000건 쌓인 큐의 충돌 복구는 40.0ms예요. AES 초당 128 KiB는 순수 Python 구현의 솔직한 속도이고 미디어 업로드가 이 길을 타니 큰 파일은 느려요. 의존성 제로의 대가라고 분명히 적어 뒀어요. 텍스트 GIF 인코딩은 12.4ms(2,669바이트)예요. CSV 정리는 초당 507,440행(이 배치에서 중복 5,000행 제거)이에요. 라우터 분배는 건당 0.02ms로 사실상 공짜예요. 의존성 제로의 뒷면은 AES, GIF 인코딩, PNG 디코딩, RSA 검증이 전부 직접 만든 구현이라는 점이에요. 무작위 대조 테스트를 포함한 테스트 413개가 그 담보예요.
 
 ## 무료와 Pro: 세 가지 티어
 
@@ -108,6 +109,6 @@ wechat-muse-bridge benchmarks (local mock measurements / 本地 mock 实测)
 
 ## 받는 방법
 
-소스는 여기예요: https://github.com/xx6708603-sys/wechat-muse-bridge (핵심 MIT, Python 3.11+, 의존성 제로, 표준 라이브러리만). 테스트는 `PYTHONPATH=src python3 -m unittest discover -s tests`로 돌려요(372개). WeChat에서 쓸 수 있는 오피스 자동화 파이프라인이 필요하거나, 이 브리지를 본인 명령 체계에 맞게 바꾸고 싶다면 Fiverr 프로필 dishaodev를 봐 주세요.
+소스는 여기예요: https://github.com/xx6708603-sys/wechat-muse-bridge (핵심 MIT, Python 3.11+, 의존성 제로, 표준 라이브러리만). 테스트는 `PYTHONPATH=src python3 -m unittest discover -s tests`로 돌려요(413개). WeChat에서 쓸 수 있는 오피스 자동화 파이프라인이 필요하거나, 이 브리지를 본인 명령 체계에 맞게 바꾸고 싶다면 Fiverr 프로필 dishaodev를 봐 주세요.
 
 이 글은 AI의 도움을 받아 작성했고, 코드와 출력은 로컬에서 실제로 실행해 검증했어요(실제 WeChat 게이트웨이 검증 지점은 본문에 표시했어요).
