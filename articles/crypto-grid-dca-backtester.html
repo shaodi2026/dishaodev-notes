@@ -29,7 +29,7 @@
   <h2>What I built</h2>
   <p>SolGrid Radar backtests four approaches on the same price series: a wide grid (±40% range), a tighter grid (±20%), daily dollar-cost averaging (DCA), and plain buy-and-hold. Every simulated trade pays a 0.25% fee per side, and the engine includes a drawdown circuit-breaker: if portfolio equity falls 20% from its peak, trading pauses until equity recovers to 85% of the peak. A five-factor risk score (volatility, liquidity, market cap, drawdown, holder concentration) grades each token from A (lower risk) to C and below.</p>
   <p>The data came from the CoinGecko API (90-day market charts and on-chain pool OHLCV where available) plus read-only Solana RPC checks for token supply and top-holder concentration. The starting balance for every run was a virtual $10,000. No real funds were traded at any point.</p>
-  <p>The code is public: <a href="https://github.com/xx6708603-sys/solgrid-radar">github.com/xx6708603-sys/solgrid-radar</a>, with automated tests, charts, and a README explaining how the data sources are used.</p>
+  <p>The code is public: <a href="https://github.com/shaodi2026/solgrid-radar">github.com/shaodi2026/solgrid-radar</a>, with automated tests, charts, and a README explaining how the data sources are used.</p>
 
   <h2>The results (live data, December 7, 2026)</h2>
   <table>
@@ -63,7 +63,7 @@
 
   <div class="affiliate-slot"><strong>[AFFILIATE LINK: CoinGecko]</strong> — placeholder. If I later join a CoinGecko affiliate or referral program, a marked affiliate link will go here. The API access I used for this project came from a hackathon grant, not an affiliate arrangement.</div>
 
-  <div class="affiliate-slot"><strong>[AFFILIATE LINK: Fiverr]</strong> — placeholder. I also build custom backtesting tools for clients; a marked link to my own Fiverr Gig will go here once affiliate approval is in place. Until then, you can find the Gig by searching Fiverr for seller <strong>dishaodev</strong>.</div>
+  <div class="affiliate-slot">I also build custom automation and data tools for clients. Direct links to my own Fiverr Gigs (not affiliate links): <a href="https://www.fiverr.com/dishaodev/build-your-ai-workflow-automation-with-n8n-or-make-end-to-end-915d">AI workflow automation</a> and <a href="https://www.fiverr.com/dishaodev/clean-your-messy-excel-or-csv-data-and-return-a-tidy-analysis-ready-file-1c14">data cleaning</a> — seller <strong>dishaodev</strong>.</div>
 
   <h2>Bottom line</h2>
   <p>A wide, fee-aware grid with a drawdown breaker turned a −40% hold into a −7% outcome on SOL in this window, and roughly broke even on JUP. That is a risk-management result, not a return guarantee — and it is exactly why I built the risk radar alongside the backtester: knowing <em>which</em> token you are gridding matters at least as much as the grid itself.</p>
